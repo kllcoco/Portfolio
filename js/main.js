@@ -112,6 +112,7 @@ function openCard(i) {
       <div class="actions">${links}</div>
     </div>`;
   drawer.showModal();
+  drawer.scrollTop = 0;
 }
 $("#grid").addEventListener("click", (e) => {
   const c = e.target.closest(".card");
@@ -169,3 +170,16 @@ const io = new IntersectionObserver((entries) => {
   }
 }, { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+function openLinkedProject() {
+  const i = PROJECTS.findIndex(p => p.slug && location.hash === "#" + p.slug);
+  if (i !== -1) openCard(i);
+  else if (drawer.open) drawer.close();
+}
+window.addEventListener("hashchange", openLinkedProject);
+drawer.addEventListener("close", () => {
+  if (PROJECTS.some(p => p.slug && location.hash === "#" + p.slug)) {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+});
+openLinkedProject();

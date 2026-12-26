@@ -15,7 +15,7 @@ const SITE = {
     "在这里写一段自我介绍：你是谁、在学什么、对什么感兴趣、想做出什么样的东西。写得真诚一点就很好。",
   skills: ["HTML", "CSS", "JavaScript", "Git", "Figma"],
   slogans: ["保持好奇", "持续学习", "认真创作", "慢慢变厉害"], // 斜胶带上滚动的话
-  email: "you@example.com",
+  email: "kllcoco313@gmail.com",
   contacts: [
     { label: "GitHub", url: "https://github.com/kllcoco" },
   ],
@@ -36,6 +36,7 @@ const SITE = {
  * ---------------------------------------------------------- */
 const PROJECTS = [
   {
+    slug: "twobit",
     title: "Native TwoBit",
     date: "2026-12",
     tags: ["AI 训练", "PyTorch"],
