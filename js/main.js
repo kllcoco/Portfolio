@@ -35,7 +35,7 @@ $("#skills").innerHTML = SITE.skills.map((s) => `<li>${esc(s)}</li>`).join("");
 
 $("#stats").innerHTML = [
   [PROJECTS.length, "个作品"],
-  [SITE.skills.length, "项技能"],
+  [JOURNEY.length, "条成长记录"],
   [SITE.since, "年起步"],
 ].map(([n, t]) => `<div><dt>${esc(n)}</dt><dd>${t}</dd></div>`).join("");
 
