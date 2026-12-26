@@ -100,7 +100,7 @@ const drawer = $("#drawer");
 function openCard(i) {
   const p = PROJECTS[i];
   const links = [
-    p.demo && `<a class="btn primary" href="${esc(p.demo)}" target="_blank" rel="noopener">在线预览 <span class="arrow">↗</span></a>`,
+    p.demo && `<a class="btn primary" href="${esc(p.demo)}" target="_blank" rel="noopener">${esc(p.demoLabel || "在线预览")} <span class="arrow">↗</span></a>`,
     p.code && `<a class="btn" href="${esc(p.code)}" target="_blank" rel="noopener">源代码 <span class="arrow">↗</span></a>`,
   ].filter(Boolean).join("");
   $("#drawer-body").innerHTML = `

@@ -36,6 +36,18 @@ const SITE = {
  * ---------------------------------------------------------- */
 const PROJECTS = [
   {
+    title: "Native TwoBit",
+    date: "2026-12",
+    tags: ["AI 训练", "PyTorch"],
+    summary: "一张 RTX 3060 12GB，能做 40 亿参数模型的全参数微调吗？我用 TwoBit 在 Qwen3-4B-Base 上跑完了 1,500 步。",
+    details:
+      "我想让个人开发者也能在自己的显卡上微调大模型。为此，我开发了低比特优化器 Native TwoBit，并配套实现了训练、断点恢复和模型导出。\n\n单卡实测\n在 RTX 3060 12GB 上，Qwen3-4B-Base 全参数微调耗时 82.6 分钟，峰值显存 11,575 MiB，1,500 步中没有发生显存溢出。\n\n优化器状态占用\n在另一组约 107 万参数的 CPU 演示中，AdamW 的状态占用为 8,530,088 字节，TwoBit 为 282,084 字节，约为前者的 1/30。统计仅涵盖优化器状态，未计入模型权重、梯度和激活。\n\n断点恢复\n演示在第 15 步保存，再由新进程续训至第 30 步。最终参数和优化器状态与连续训练逐位一致。\n\n以下链接提供早期参考实现。上述实验使用开发版本完成。",
+    cover: "images/twobit.svg",
+    demo: "https://pypi.org/project/twobit/0.1.0a1/",
+    demoLabel: "PyPI 早期预览",
+    featured: true,
+  },
+  {
     title: "个人作品集网站",
     date: "2026-10",
     tags: ["网页"],
@@ -45,7 +57,6 @@ const PROJECTS = [
     cover: "",
     demo: "",
     code: "https://github.com/kllcoco/Portfolio",
-    featured: true,
   },
   {
     title: "待填充：下一个作品",
@@ -65,6 +76,7 @@ const PROJECTS = [
  * 成长历程：每学会一样东西就加一行，越新的放越上面。
  * ---------------------------------------------------------- */
 const JOURNEY = [
+  { date: "2026-12", title: "用 12GB 显卡微调 4B 模型", text: "用自己开发的 Native TwoBit 在 RTX 3060 上完成了 1,500 步全参数微调。" },
   { date: "2026-10", title: "上线作品集", text: "有了自己的第一个网站。" },
   { date: "2026-10", title: "开始学前端", text: "从 HTML 和 CSS 入门。" },
 ];
